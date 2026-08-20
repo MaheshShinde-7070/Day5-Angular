@@ -1,0 +1,84 @@
+/* Main form */
+form {
+  width: 420px;
+  margin: 50px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: -30px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Input fields */
+input {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  margin-bottom: 5px;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: #fafafa;
+  transition: 0.2s ease;
+}
+
+/* Input focus */
+input:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* Validation messages */
+p {
+  margin: 6px 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* Submit button */
+button {
+  width: 100%;
+  height: 46px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Button hover */
+button:hover {
+  background: #3730a3;
+  transform: translateY(-1px);
+}
+
+/* Button click */
+button:active {
+  transform: translateY(0);
+}

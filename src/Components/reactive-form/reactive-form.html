@@ -1,0 +1,42 @@
+<h2>Registration Form</h2>
+
+<form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+
+  <label>Email:</label>
+  <input type="text" formControlName="email">
+
+  @if (registerForm.get('email')?.touched &&
+       registerForm.get('email')?.hasError('required')) {
+    <p>Email is required</p>
+  }
+
+  @if (registerForm.get('email')?.touched &&
+       registerForm.get('email')?.hasError('email')) {
+    <p>Enter a valid email</p>
+  }
+
+  <br><br>
+
+  <label>Password:</label>
+  <input type="password" formControlName="password">
+
+  @if (registerForm.get('password')?.touched &&
+       registerForm.get('password')?.hasError('required')) {
+    <p>Password is required</p>
+  }
+
+  @if (registerForm.get('password')?.touched &&
+       registerForm.get('password')?.hasError('minlength')) {
+    <p>Password must be at least 8 characters</p>
+  }
+
+  @if (registerForm.get('password')?.touched &&
+       registerForm.get('password')?.hasError('passwordStrength')) {
+    <p>Password must contain at least one uppercase letter and one number</p>
+  }
+
+  <br><br>
+
+  <button type="submit">Submit</button>
+
+</form>

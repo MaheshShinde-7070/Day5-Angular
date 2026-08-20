@@ -1,0 +1,430 @@
+/* =========================
+   Animated Page Background
+   ========================= */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  padding-top: 1px;
+  background: linear-gradient(
+    -45deg,
+    #eef2ff,
+    #e0e7ff,
+    #f5f3ff,
+    #ede9fe
+  );
+  background-size: 400% 400%;
+  animation: backgroundMove 12s ease infinite;
+}
+
+@keyframes backgroundMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* =========================
+   Form Container
+   ========================= */
+
+.form-container {
+  width: 420px;
+  margin: 50px auto;
+  padding: 35px;
+
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.12),
+    0 5px 15px rgba(79, 70, 229, 0.08);
+
+  box-sizing: border-box;
+
+  /* Entrance animation */
+  animation: formAppear 0.8s ease-out;
+
+  /* Floating animation */
+  animation:
+    formAppear 0.8s ease-out,
+    floating 4s ease-in-out 1s infinite;
+
+  backdrop-filter: blur(10px);
+}
+
+
+/* Form entrance */
+
+@keyframes formAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* Floating effect */
+
+@keyframes floating {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   Heading
+   ========================= */
+
+.form-container h2 {
+  text-align: center;
+  margin: 0 0 30px;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  color: #222;
+
+  animation: titleAnimation 0.8s ease-out 0.2s both;
+}
+
+
+@keyframes titleAnimation {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   Form Groups
+   ========================= */
+
+.form-group {
+  margin-bottom: 20px;
+
+  animation: fieldAppear 0.6s ease-out both;
+}
+
+
+/* Each field appears one after another */
+
+.form-group:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.form-group:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.form-group:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.form-group:nth-child(4) {
+  animation-delay: 0.5s;
+}
+
+.form-group:nth-child(5) {
+  animation-delay: 0.6s;
+}
+
+
+@keyframes fieldAppear {
+  0% {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================
+   Labels
+   ========================= */
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #333;
+
+  transition: 0.3s ease;
+}
+
+
+/* Label animation when group is focused */
+
+.form-group:focus-within label {
+  color: #4f46e5;
+  transform: translateX(3px);
+}
+
+
+/* =========================
+   Inputs and Select
+   ========================= */
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 45px;
+
+  padding: 0 13px;
+
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  box-sizing: border-box;
+
+  background: #fafafa;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+
+/* =========================
+   Input Hover
+   ========================= */
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #a5b4fc;
+  transform: translateY(-1px);
+}
+
+
+/* =========================
+   Input Focus
+   ========================= */
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #4f46e5;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(79, 70, 229, 0.12),
+    0 5px 15px rgba(79, 70, 229, 0.08);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   Placeholder
+   ========================= */
+
+.form-group input::placeholder {
+  color: #999;
+
+  transition: 0.3s ease;
+}
+
+
+.form-group input:focus::placeholder {
+  opacity: 0.4;
+  transform: translateX(5px);
+}
+
+
+/* =========================
+   Validation Messages
+   ========================= */
+
+.form-group small {
+  display: block;
+
+  margin-top: 6px;
+
+  font-size: 12px;
+
+  color: #dc2626;
+
+  animation: errorAppear 0.3s ease-out;
+}
+
+
+@keyframes errorAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  70% {
+    transform: translateY(2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   Button
+   ========================= */
+
+.form-container button {
+  width: 100%;
+  height: 46px;
+
+  margin-top: 8px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #4f46e5;
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+
+  animation: buttonAppear 0.7s ease-out 0.8s both;
+}
+
+
+@keyframes buttonAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =========================
+   Button Hover
+   ========================= */
+
+.form-container button:hover {
+  background: #3730a3;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+
+/* =========================
+   Button Click
+   ========================= */
+
+.form-container button:active {
+  transform: scale(0.96);
+
+  box-shadow:
+    0 3px 8px rgba(79, 70, 229, 0.25);
+}
+
+
+/* =========================
+   Button Shine Effect
+   ========================= */
+
+.form-container button {
+  position: relative;
+  overflow: hidden;
+}
+
+
+.form-container button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  transition: 0.6s;
+}
+
+
+.form-container button:hover::before {
+  left: 130%;
+}
+
+
+/* =========================
+   Mobile Responsive
+   ========================= */
+
+@media (max-width: 500px) {
+
+  .form-container {
+    width: calc(100% - 30px);
+    margin: 30px auto;
+    padding: 25px;
+  }
+
+}
